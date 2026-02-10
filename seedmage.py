@@ -72,11 +72,11 @@ class Torrent:
 
   def load_progress(self):
     progress_file = self.filepath + ".progress"
-    file = open(progress_file, "r")
-    raw_json = file.read()
-    progress = json.loads(raw_json)
-    self.total_uploaded = int(progress['total_uploaded'])
-    self.total_downloaded = int(progress['total_downloaded'])
+    with open(progress_file, "r") as file:
+      raw_json = file.read()
+      progress = json.loads(raw_json)
+      self.total_uploaded = int(progress['total_uploaded'])
+      self.total_downloaded = int(progress['total_downloaded'])
 
   def save_progress(self):
     progress_file = self.filepath + ".progress"
@@ -86,16 +86,15 @@ class Torrent:
       'total_downloaded': str(self.total_downloaded)
     }
 
-    file = open(progress_file, "w")
-    file.write(json.dumps(data))
-    file.close()
+    with open(progress_file, "w") as file:
+      file.write(json.dumps(data))
 
   def update_seed_speed(self):
     seed_speed_file = "seed_speed_file"
     if os.path.isfile(seed_speed_file):
-      file = open(seed_speed_file, "r")
-      speed = int(file.read())
-      self.seed_per_second = speed * 1024
+      with open(seed_speed_file, "r") as file:
+        speed = int(file.read())
+        self.seed_per_second = speed * 1024
 
   def print_details(self):
     print_info("Torrent info: " + self.name)

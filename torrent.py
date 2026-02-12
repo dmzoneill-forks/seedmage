@@ -114,7 +114,7 @@ class Seeder:
     }
     req = requests.get(tracker_url, params=http_params, headers=self.HTTP_HEADERS, timeout=10)
     self.info = bencoding.decode(req.content)
-    self.update_interval = self.info[b"interval"]
+    self.update_interval = self.info.get(b"interval", 1800)
 
   def upload(self, uploaded_bytes):
     tracker_url = self.torrent.announce
